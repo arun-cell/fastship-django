@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FastShip - Django + React Delivery Management System
 
 A comprehensive delivery management system built with Django REST API backend and React frontend.
@@ -241,3 +242,6 @@ This project is licensed under the MIT License.
 ## Support
 
 For support and questions, please open an issue on the GitHub repository.
+=======
+# fastship-django
+>>>>>>> c9ed12486bd257606e1b42ac9e0addc6ed9b92ec
