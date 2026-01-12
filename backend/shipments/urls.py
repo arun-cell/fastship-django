@@ -1,0 +1,30 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.ShipmentListCreateView.as_view(), name='shipment-list'),
+    path('<int:pk>/', views.ShipmentDetailView.as_view(), name='shipment-detail'),
+    path('<int:shipment_id>/tracking/',
+         views.add_tracking_update, name='add-tracking'),
+    path('track/<str:tracking_number>/',
+         views.track_shipment, name='track-shipment'),
+    path('public-track/<str:tracking_number>/',
+         views.public_track_shipment, name='public-track-shipment'),
+    path('<int:shipment_id>/documents/',
+         views.ShipmentDocumentListCreateView.as_view(), name='shipment-documents'),
+    path('<int:shipment_id>/reviews/',
+         views.DeliveryReviewListCreateView.as_view(), name='shipment-reviews'),
+    path('available/', views.available_shipments, name='available-shipments'),
+    path('<int:shipment_id>/accept/',
+         views.accept_shipment, name='accept-shipment'),
+    path('tags/', views.list_tags, name='tags-list'),
+    path('<int:shipment_id>/tags/add/', views.add_tag, name='shipment-add-tag'),
+    path('<int:shipment_id>/tags/remove/',
+         views.remove_tag, name='shipment-remove-tag'),
+    path('<int:shipment_id>/cancel/',
+         views.cancel_shipment, name='cancel_shipment'),
+    path('review/<uuid:token>/', views.review_by_token_page,
+         name='review_by_token_page'),
+    path('review/<uuid:token>/submit/', views.submit_review_by_token,
+         name='submit_review_by_token'),
+]
